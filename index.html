@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisiones pendientes de Blocky World</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Lista de las 161 decisiones pendientes del juego Blocky World, agrupadas por tema. En cada decisión se elige una opción con un botón y se puede escribir un comentario. Las respuestas se guardan en la página y se reúnen en un resumen que se puede copiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+/* La página tiene una columna de lectura de 46rem de ancho como máximo. En la barra fija están el avance y los filtros. Cada decisión tiene una tarjeta. */
+:root {
+  --fondo: #F3F5F8;
+  --superficie: #FFFFFF;
+  --tinta: #1A2430;
+  --tinta-suave: #56616F;
+  --borde: #D3DAE3;
+  --acento: #1B6E8C;
+  --acento-suave: #DDEFF5;
+  --hecho: #2A7A4B;
+  --nueva: #A85A06;
+  --aviso: #8A3B12;
+  --titulos: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fondo: #11161C;
+    --superficie: #1A2129;
+    --tinta: #E7ECF1;
+    --tinta-suave: #9DAAB8;
+    --borde: #2D3843;
+    --acento: #63BBD7;
+    --acento-suave: #163745;
+    --hecho: #6FC48F;
+    --nueva: #E2A75C;
+    --aviso: #F0A27A;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fondo: #11161C;
+  --superficie: #1A2129;
+  --tinta: #E7ECF1;
+  --tinta-suave: #9DAAB8;
+  --borde: #2D3843;
+  --acento: #63BBD7;
+  --acento-suave: #163745;
+  --hecho: #6FC48F;
+  --nueva: #E2A75C;
+  --aviso: #F0A27A;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 9.5rem; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 1.0625rem; line-height: 1.55; }
+.columna { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+.cabecera { padding: 2rem 0 1rem; }
+h1, h2, h3 { font-family: var(--titulos); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.35rem; line-height: 1.2; }
+h3 { font-size: 1.1rem; line-height: 1.3; font-weight: 600; }
+p { margin: 0; }
+.cabecera p { margin-top: 0.75rem; color: var(--tinta-suave); }
+.estado { margin-top: 0.75rem; padding: 0.6rem 0.8rem; border-left: 4px solid var(--acento); background: var(--acento-suave); color: var(--tinta); border-radius: 0 6px 6px 0; }
+.estado.aviso { border-left-color: var(--aviso); }
+.barra { position: sticky; top: 0; z-index: 2; background: var(--fondo); border-bottom: 1px solid var(--borde); padding: 0.6rem 0; }
+.barra .columna { display: flex; flex-direction: column; gap: 0.5rem; }
+.avance { display: flex; align-items: center; gap: 0.75rem; font-variant-numeric: tabular-nums; }
+.avance strong { white-space: nowrap; }
+.medidor { flex: 1; height: 0.5rem; background: var(--borde); border-radius: 999px; overflow: hidden; }
+.medidor span { display: block; height: 100%; width: 0; background: var(--hecho); }
+.controles { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.filtro, .copiar { font: inherit; font-size: 0.95rem; padding: 0.35rem 0.8rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); color: var(--tinta); cursor: pointer; }
+.filtro[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--superficie); }
+select { font: inherit; font-size: 0.95rem; padding: 0.35rem 0.5rem; border: 1px solid var(--borde); border-radius: 6px; background: var(--superficie); color: var(--tinta); max-width: 100%; }
+.grupo { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.grupo > h2 { padding-bottom: 0.4rem; border-bottom: 2px solid var(--tinta); }
+.decision { background: var(--superficie); border: 1px solid var(--borde); border-left: 4px solid var(--borde); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.decision.respondida { border-left-color: var(--hecho); }
+.titulo { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+.numero { font-family: var(--titulos); font-weight: 700; color: var(--acento); font-variant-numeric: tabular-nums; }
+.chip { font-size: 0.8rem; font-weight: 700; color: var(--nueva); border: 1px solid var(--nueva); border-radius: 999px; padding: 0 0.5rem; }
+.titulo h3 { flex: 1 1 16rem; }
+.detalle { color: var(--tinta-suave); }
+.opciones { display: flex; flex-direction: column; gap: 0.4rem; }
+.opcion { font: inherit; text-align: left; display: flex; gap: 0.6rem; align-items: baseline; padding: 0.55rem 0.7rem; border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); color: var(--tinta); cursor: pointer; }
+.opcion .letra { font-family: var(--titulos); font-weight: 700; min-width: 1.1rem; }
+.opcion[aria-pressed="true"] { background: var(--acento-suave); border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+.opcion:disabled, .nota:disabled { cursor: not-allowed; opacity: 0.65; }
+.datos { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.8rem; font-size: 0.98rem; }
+.datos dt { font-weight: 700; color: var(--tinta-suave); }
+.datos dd { margin: 0; }
+.campo { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.95rem; color: var(--tinta-suave); }
+.nota { font: inherit; color: var(--tinta); background: var(--fondo); border: 1px solid var(--borde); border-radius: 6px; padding: 0.45rem 0.6rem; resize: vertical; min-height: 2.6rem; }
+.guardado { font-size: 0.9rem; color: var(--hecho); min-height: 1.2rem; }
+.guardado.aviso { color: var(--aviso); }
+.notas { color: var(--tinta-suave); padding-left: 1.2rem; margin: 0; }
+.resumen { margin: 2.5rem auto 3rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.resumen textarea { font: inherit; font-size: 0.95rem; width: 100%; min-height: 9rem; color: var(--tinta); background: var(--superficie); border: 1px solid var(--borde); border-radius: 6px; padding: 0.6rem; }
+.fila { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.vacio { margin-top: 2rem; color: var(--tinta-suave); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (max-width: 30rem) { h1 { font-size: 1.6rem; } .datos { grid-template-columns: 1fr; } html { scroll-padding-top: 11.5rem; } }
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div class="columna">
+    <h1>Decisiones pendientes de Blocky World</h1>
+    <p>Blocky World es un juego de navegador en desarrollo. El trabajo en el juego continúa aunque estas decisiones no tengan respuesta. Cada decisión tiene un apartado llamado «Hoy». En ese apartado se indica la opción con la que se trabaja o la situación actual. Puedes responder solo las decisiones que te interesen. Si una decisión no recibe respuesta, se mantiene lo que se indica en «Hoy». Una versión de prueba es una copia del juego que se prepara para probarlo antes de publicarlo. Cuando en esta lista se escribe «la versión de prueba» sin un número, se habla de la número 21, del 26 de diciembre.</p>
+    <p>Para responder elige una opción. El comentario es opcional. Un comentario sin opción también cuenta como respuesta. Los cambios se guardan de forma automática. Para retirar una respuesta pulsa otra vez la opción que ya está elegida y borra el comentario si lo hay. Las decisiones de la 123 a la 161 se añadieron a esta lista después de la versión de prueba 16. Llevan la etiqueta «Nueva» y están en el último grupo.</p>
+    <p class="estado" id="estado" role="status">Se están cargando las respuestas guardadas. Las opciones se activan cuando termina la carga.</p>
+  </div>
+</header>
+<div class="barra">
+  <div class="columna">
+    <div class="avance">
+      <strong id="cuenta">Respondidas: 0 de 161</strong>
+      <div class="medidor" aria-hidden="true"><span id="medidor"></span></div>
+    </div>
+    <div class="controles">
+      <button type="button" class="filtro" id="filtro-todas" data-filtro="todas" aria-pressed="true">Todas</button>
+      <button type="button" class="filtro" id="filtro-pendientes" data-filtro="pendientes" aria-pressed="false">Sin responder</button>
+      <button type="button" class="filtro" id="filtro-respondidas" data-filtro="respondidas" aria-pressed="false">Respondidas</button>
+      <button type="button" class="filtro" id="filtro-nuevas" data-filtro="nuevas" aria-pressed="false">Nuevas</button>
+      <select id="grupo" aria-label="Ir a un grupo"><option value="">Ir a un grupo</option></select>
+    </div>
+  </div>
+</div>
+<main class="columna" id="lista"></main>
+<section class="columna resumen" aria-labelledby="titulo-resumen">
+  <h2 id="titulo-resumen">Resumen de las respuestas</h2>
+  <p>En este cuadro hay una línea por cada decisión respondida. En cada línea están el número de la decisión, la letra de la opción elegida y el comentario, si lo hay. Si solo se escribió un comentario, en la línea se indica «ninguna opción elegida».</p>
+  <textarea id="resumen-texto" readonly aria-labelledby="titulo-resumen"></textarea>
+  <div class="fila">
+    <button type="button" class="copiar" id="copiar">Copiar el resumen</button>
+    <span id="copiado" role="status"></span>
+  </div>
+</section>
+<script>
+'use strict';
+const PRIMERA_NUEVA = 123;
+const CLAVE_LOCAL = 'decisiones-blocky-world';
+const TEXTOS = {
+  cargando: 'Se están cargando las respuestas guardadas. Las opciones se activan cuando termina la carga.',
+  pagina: 'Las respuestas se guardan en esta página, con su fecha y su hora. Las puede leer cualquier persona que abra la página con su sesión de Claude iniciada. Para responder hace falta un permiso que concede quien compartió el enlace. Si no tienes ese permiso, aparece un aviso al hacer el primer cambio y ese cambio no se guarda. Cada decisión tiene una sola respuesta para todas las personas. Si otra persona con permiso cambia una respuesta, la anterior se sustituye. El nombre de quien responde no se guarda con la respuesta.',
+  espera: 'La carga de las respuestas guardadas tarda más de lo habitual. Las opciones se activan cuando termina la carga.',
+  navegador: 'Lo que respondas se guarda solo en este navegador y las demás personas no lo ven. Para enviar tus respuestas copia el resumen del final de la página y pégalo en un mensaje para quien compartió el enlace.',
+  lectura: 'Con esta cuenta se pueden leer las respuestas guardadas y no se puede responder. El permiso para responder lo concede quien compartió el enlace.',
+  sinLectura: 'No se pueden leer las respuestas guardadas y por ahora no se puede responder. Abre la página otra vez más tarde.',
+  sinDatos: 'No se pudo cargar la lista de decisiones. Abre la página otra vez.',
+  guardando: 'El cambio se está guardando.',
+  sinGuardar: 'No se pudo guardar el último cambio de esta decisión. Repite el cambio de la opción o edita el comentario.',
+  rechazado: 'El último cambio de esta decisión no se guardó.',
+  sinNavegador: 'El último cambio de esta decisión no se pudo guardar en este navegador. El cambio se pierde al cerrar la página.',
+};
+
+// En «respuestas» están las respuestas que se dibujan en la pantalla. Una instantánea es la copia de los documentos que entrega el almacén.
+// En «ultimas» están los documentos de la instantánea más reciente. En «confirmadas» están los de la última instantánea recibida del servidor sin escrituras pendientes.
+// En «sinGuardar» están las decisiones cuyo último cambio no se pudo guardar en el almacén. En «fijas» están las decisiones que siguen a la vista aunque dejen de cumplir el filtro.
+const estado = { decisiones: [], respuestas: new Map(), modo: 'cargando', filtro: 'todas', db: null, colas: new Map(), esperas: new Map(), ultimas: new Map(), confirmadas: new Map(), sinGuardar: new Set(), fijas: new Set() };
+const porId = id => document.getElementById(id);
+function crear(etiqueta, clase, texto) {
+  const nodo = document.createElement(etiqueta);
+  if (clase) nodo.className = clase;
+  if (texto !== undefined) nodo.textContent = texto;
+  return nodo;
+}
+function avisar(texto, esAviso) {
+  const nodo = porId('estado');
+  nodo.textContent = texto;
+  nodo.classList.toggle('aviso', Boolean(esAviso));
+}
+const vacia = () => ({ opcion: '', nota: '', fecha: '' });
+const respuestaDe = n => estado.respuestas.get(n) || vacia();
+const tieneRespuesta = n => { const r = respuestaDe(n); return Boolean(r.opcion || r.nota); };
+const ocupada = n => Boolean(estado.colas.get(n) && estado.colas.get(n).activa);
+const sePuedeResponder = () => estado.modo === 'pagina' || estado.modo === 'navegador';
+
+/** Texto de la fecha de una respuesta, o un texto vacío si la fecha no es válida. */
+function fechaLegible(fecha) {
+  const momento = new Date(fecha);
+  if (!fecha || Number.isNaN(momento.getTime())) return '';
+  return momento.toLocaleString('es', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+}
+
+function dibujar(registros) {
+  const lista = porId('lista');
+  const selector = porId('grupo');
+  let seccion = null;
+  let grupo = '';
+  let indice = 0;
+  for (const registro of registros) {
+    if (registro.grupo !== grupo) {
+      grupo = registro.grupo;
+      indice += 1;
+      seccion = crear('section', 'grupo');
+      seccion.id = 'grupo-' + indice;
+      seccion.append(crear('h2', '', grupo));
+      lista.append(seccion);
+      const opcion = crear('option', '', grupo);
+      opcion.value = seccion.id;
+      selector.append(opcion);
+    }
+    if (registro.tipo === 'nota') {
+      let notas = seccion.querySelector('.notas');
+      if (!notas) { notas = crear('ul', 'notas'); seccion.append(notas); }
+      notas.append(crear('li', '', registro.texto));
+      continue;
+    }
+    estado.decisiones.push(registro);
+    seccion.append(tarjeta(registro));
+  }
+  lista.append(Object.assign(crear('p', 'vacio', 'No hay decisiones con este filtro.'), { id: 'vacio', hidden: true }));
+}
+
+function tarjeta(decision) {
+  const n = decision.n;
+  const articulo = crear('article', 'decision');
+  articulo.id = 'decision-' + n;
+  const titulo = crear('div', 'titulo');
+  titulo.append(crear('span', 'numero', String(n)));
+  if (n >= PRIMERA_NUEVA) titulo.append(crear('span', 'chip', 'Nueva'));
+  titulo.append(crear('h3', '', decision.pregunta));
+  articulo.append(titulo);
+  if (decision.detalle) articulo.append(crear('p', 'detalle', decision.detalle));
+  const opciones = crear('div', 'opciones');
+  opciones.setAttribute('role', 'group');
+  opciones.setAttribute('aria-label', 'Opciones de la decisión ' + n);
+  for (const opcion of decision.opciones) {
+    const boton = crear('button', 'opcion');
+    boton.type = 'button';
+    boton.id = 'opcion-' + n + '-' + opcion.letra;
+    boton.disabled = true;
+    boton.setAttribute('aria-pressed', 'false');
+    boton.append(crear('span', 'letra', opcion.letra), crear('span', 'texto', opcion.texto));
+    boton.addEventListener('click', () => elegir(n, opcion.letra));
+    opciones.append(boton);
+  }
+  articulo.append(opciones);
+  const datos = crear('dl', 'datos');
+  datos.append(crear('dt', '', 'Hoy'), crear('dd', '', decision.hoy), crear('dt', '', 'Qué cambia'), crear('dd', '', decision.cambia));
+  articulo.append(datos);
+  const campo = crear('label', 'campo', 'Comentario');
+  campo.htmlFor = 'nota-' + n;
+  const nota = crear('textarea', 'nota');
+  nota.id = 'nota-' + n;
+  nota.rows = 2;
+  nota.maxLength = 2000;
+  nota.disabled = true;
+  nota.addEventListener('focus', () => estado.fijas.add(n));
+  nota.addEventListener('input', () => anotar(n));
+  nota.addEventListener('blur', () => salirDeNota(n));
+  campo.append(nota);
+  articulo.append(campo);
+  const guardado = crear('p', 'guardado');
+  guardado.id = 'guardado-' + n;
+  articulo.append(guardado);
+  return articulo;
+}
+
+/** Con esta función se busca la respuesta de una decisión en un conjunto de documentos y se copia en la memoria. Si no hay un documento de esa decisión, su respuesta se borra de la memoria. */
+function restaurar(n, documentos) {
+  const datos = documentos.get(n);
+  if (datos) estado.respuestas.set(n, leer(estado.decisiones[n - 1], datos));
+  else estado.respuestas.delete(n);
+}
+
+/** Con esta función se actualiza una tarjeta con la respuesta que hay en la memoria. El comentario no cambia mientras se escribe en él ni mientras tiene un texto sin guardar. */
+function aplicar(n) {
+  const decision = estado.decisiones[n - 1];
+  if (!decision) return;
+  const respuesta = respuestaDe(n);
+  for (const opcion of decision.opciones) porId('opcion-' + n + '-' + opcion.letra).setAttribute('aria-pressed', String(respuesta.opcion === opcion.letra));
+  const nota = porId('nota-' + n);
+  const conCambios = estado.esperas.has(n) || estado.sinGuardar.has(n);
+  if (document.activeElement !== nota && !conCambios && nota.value !== respuesta.nota) nota.value = respuesta.nota;
+  porId('decision-' + n).classList.toggle('respondida', tieneRespuesta(n));
+  const guardado = porId('guardado-' + n);
+  if (guardado.classList.contains('aviso')) return;
+  if (ocupada(n)) { guardado.textContent = TEXTOS.guardando; return; }
+  const fecha = fechaLegible(respuesta.fecha);
+  guardado.textContent = tieneRespuesta(n) && fecha ? 'Respuesta guardada el ' + fecha + '.' : '';
+}
+
+function activar(activo) {
+  for (const control of document.querySelectorAll('.opcion, .nota')) control.disabled = !activo;
+}
+
+/** Si se elige otra vez la misma opción, esa opción se retira. El texto del campo del comentario solo se usa si tiene cambios sin guardar. */
+function elegir(n, letra) {
+  if (!sePuedeResponder()) return;
+  const anterior = respuestaDe(n);
+  const conCambios = estado.esperas.has(n) || estado.sinGuardar.has(n);
+  guardar(n, { opcion: anterior.opcion === letra ? '' : letra, nota: conCambios ? porId('nota-' + n).value : anterior.nota });
+}
+
+/** El comentario se guarda cuando pasa casi un segundo sin escribir. */
+function anotar(n) {
+  if (!sePuedeResponder()) return;
+  clearTimeout(estado.esperas.get(n));
+  estado.esperas.set(n, setTimeout(() => guardarNota(n), 900));
+}
+
+function guardarNota(n) {
+  guardar(n, { opcion: respuestaDe(n).opcion, nota: porId('nota-' + n).value });
+}
+
+/** Al salir del campo se guarda el comentario en espera. Si no lo hay, se escribe en el campo el comentario más reciente. */
+function salirDeNota(n) {
+  if (estado.esperas.has(n)) guardarNota(n);
+  else aplicar(n);
+}
+
+/** Solo se escribe cuando la opción o el comentario son distintos de los que hay en la memoria. */
+function guardar(n, cambio) {
+  clearTimeout(estado.esperas.get(n));
+  estado.esperas.delete(n);
+  if (!sePuedeResponder()) return;
+  // Un comentario que solo tiene espacios se guarda como un comentario vacío.
+  const texto = String(cambio.nota).slice(0, 2000);
+  const nota = texto.trim() ? texto : '';
+  const anterior = respuestaDe(n);
+  estado.sinGuardar.delete(n);
+  const guardado = porId('guardado-' + n);
+  guardado.classList.remove('aviso');
+  if (anterior.opcion === cambio.opcion && anterior.nota === nota) { aplicar(n); return; }
+  estado.fijas.add(n);
+  estado.respuestas.set(n, { opcion: cambio.opcion, nota, fecha: new Date().toISOString() });
+  if (estado.modo === 'pagina') escribir(n);
+  else if (!guardarEnNavegador(n)) { guardado.classList.add('aviso'); guardado.textContent = TEXTOS.sinNavegador; }
+  aplicar(n);
+  resumir();
+}
+
+/** Con esta función se marca una decisión cuyo último cambio no se guardó. */
+function marcarSinGuardar(n, texto) {
+  estado.sinGuardar.add(n);
+  const guardado = porId('guardado-' + n);
+  guardado.classList.add('aviso');
+  guardado.textContent = texto;
+}
+
+/** Con esta función la página queda de solo lectura. El texto de los comentarios en espera se conserva en su campo. */
+function pasarALectura(texto) {
+  estado.modo = 'lectura';
+  for (const [n, espera] of estado.esperas) {
+    clearTimeout(espera);
+    marcarSinGuardar(n, TEXTOS.rechazado);
+  }
+  estado.esperas.clear();
+  activar(false);
+  avisar(texto, true);
+}
+
+/** Con esta función se guarda la respuesta de una decisión en el almacén de documentos, o se borra si está vacía. Cada decisión tiene como máximo una escritura en curso. */
+function escribir(n) {
+  const cola = estado.colas.get(n) || { activa: false, pendiente: false };
+  estado.colas.set(n, cola);
+  if (cola.activa) { cola.pendiente = true; return; }
+  cola.activa = true;
+  const respuesta = respuestaDe(n);
+  const referencia = estado.db.doc('respuestas/' + n);
+  const envio = tieneRespuesta(n) ? referencia.set({ n, opcion: respuesta.opcion, nota: respuesta.nota, fecha: respuesta.fecha }) : referencia.delete();
+  // El resultado es true si se envió otro cambio que estaba en espera.
+  const terminar = () => {
+    const repetir = cola.pendiente && estado.modo === 'pagina';
+    const descartado = cola.pendiente && !repetir;
+    cola.activa = false;
+    cola.pendiente = false;
+    if (descartado) marcarSinGuardar(n, TEXTOS.rechazado);
+    if (repetir) escribir(n);
+    return repetir;
+  };
+  envio.then(() => {
+    if (terminar()) return;
+    restaurar(n, estado.ultimas);
+    aplicar(n);
+    resumir();
+  }, error => {
+    const soloLectura = Boolean(error && error.code === 'invalid_argument');
+    if (soloLectura) pasarALectura(TEXTOS.lectura);
+    if (terminar()) return;
+    // Si hay un comentario en espera, se envía junto con la opción que no se guardó.
+    if (estado.esperas.has(n)) {
+      clearTimeout(estado.esperas.get(n));
+      estado.esperas.delete(n);
+      const texto = porId('nota-' + n).value.slice(0, 2000);
+      estado.respuestas.set(n, { opcion: respuestaDe(n).opcion, nota: texto.trim() ? texto : '', fecha: new Date().toISOString() });
+      escribir(n);
+      aplicar(n);
+      resumir();
+      return;
+    }
+    restaurar(n, estado.confirmadas);
+    marcarSinGuardar(n, estado.modo === 'pagina' ? TEXTOS.sinGuardar : TEXTOS.rechazado);
+    // Si el campo tiene el mismo comentario que está guardado, no hay ningún texto que conservar.
+    if (porId('nota-' + n).value === respuestaDe(n).nota) estado.sinGuardar.delete(n);
+    aplicar(n);
+    resumir();
+  });
+}
+
+/** Con esta función se convierte un documento guardado en una respuesta válida para una decisión. */
+function leer(decision, datos) {
+  const letras = decision.opciones.map(opcion => opcion.letra);
+  const opcion = datos && letras.includes(datos.opcion) ? datos.opcion : '';
+  const nota = datos && typeof datos.nota === 'string' ? datos.nota.slice(0, 2000) : '';
+  const fecha = datos && typeof datos.fecha === 'string' ? datos.fecha : '';
+  return { opcion, nota, fecha };
+}
+
+/** Después de la carga no se dibujan las instantáneas que proceden de la copia local, porque pueden ser anteriores a lo guardado en el servidor. */
+function recibir(instantanea) {
+  const guardadas = new Map();
+  for (const documento of instantanea.docs) if (documento.exists) guardadas.set(Number(documento.id), documento.data());
+  const { fromCache, hasPendingWrites } = instantanea.metadata;
+  estado.ultimas = guardadas;
+  if (!fromCache && !hasPendingWrites) estado.confirmadas = guardadas;
+  if (fromCache && estado.modo !== 'cargando') return;
+  for (const decision of estado.decisiones) {
+    if (ocupada(decision.n)) continue;
+    restaurar(decision.n, guardadas);
+    aplicar(decision.n);
+  }
+  resumir();
+  if (!fromCache && estado.modo === 'cargando') {
+    estado.modo = 'pagina';
+    activar(true);
+    avisar(TEXTOS.pagina, false);
+  }
+}
+
+/** Con esta función se guarda en el navegador la respuesta de una decisión, sin cambiar las demás respuestas guardadas. El resultado es false si el navegador no admite guardar datos. */
+function guardarEnNavegador(n) {
+  try {
+    const guardadas = new Map(JSON.parse(localStorage.getItem(CLAVE_LOCAL) || '[]'));
+    if (tieneRespuesta(n)) guardadas.set(n, respuestaDe(n));
+    else guardadas.delete(n);
+    localStorage.setItem(CLAVE_LOCAL, JSON.stringify([...guardadas]));
+    return true;
+  } catch (error) { return false; }
+}
+function leerDelNavegador() {
+  try {
+    for (const [n, datos] of JSON.parse(localStorage.getItem(CLAVE_LOCAL) || '[]')) {
+      const decision = estado.decisiones[Number(n) - 1];
+      if (decision) estado.respuestas.set(decision.n, leer(decision, datos));
+    }
+  } catch (error) { /* Los datos guardados no se pueden leer y se empieza sin respuestas. */ }
+}
+
+function resumir() {
+  const respondidas = estado.decisiones.filter(decision => tieneRespuesta(decision.n));
+  porId('cuenta').textContent = 'Respondidas: ' + respondidas.length + ' de ' + estado.decisiones.length;
+  porId('medidor').style.width = (estado.decisiones.length ? 100 * respondidas.length / estado.decisiones.length : 0) + '%';
+  const cuadro = porId('resumen-texto');
+  const texto = respondidas.map(decision => {
+    const respuesta = respuestaDe(decision.n);
+    const opcion = respuesta.opcion ? 'opción ' + respuesta.opcion : 'ninguna opción elegida';
+    return 'Decisión ' + decision.n + ': ' + opcion + '.' + (respuesta.nota ? ' Comentario: ' + respuesta.nota.replace(/\s+/g, ' ').trim() : '');
+  }).join('\n');
+  // El cuadro no cambia mientras tiene el foco. Se actualiza al salir de él.
+  if (document.activeElement !== cuadro && cuadro.value !== texto) cuadro.value = texto;
+  filtrar();
+}
+
+/** Una decisión en la que se trabaja sigue a la vista hasta que se elige otro filtro. */
+function filtrar() {
+  let visibles = 0;
+  for (const decision of estado.decisiones) {
+    const respondida = tieneRespuesta(decision.n);
+    const cumple = estado.filtro === 'todas' || (estado.filtro === 'pendientes' && !respondida) || (estado.filtro === 'respondidas' && respondida) || (estado.filtro === 'nuevas' && decision.n >= PRIMERA_NUEVA);
+    const visible = cumple || estado.fijas.has(decision.n);
+    porId('decision-' + decision.n).hidden = !visible;
+    if (visible) visibles += 1;
+  }
+  for (const seccion of document.querySelectorAll('.grupo')) seccion.hidden = !seccion.querySelector('.decision:not([hidden])');
+  porId('vacio').hidden = visibles > 0;
+}
+
+function elegirFiltro(filtro) {
+  estado.filtro = filtro;
+  estado.fijas.clear();
+  for (const boton of document.querySelectorAll('.filtro')) boton.setAttribute('aria-pressed', String(boton.dataset.filtro === filtro));
+  filtrar();
+}
+
+function conectar() {
+  const uso = self.claude && typeof self.claude.use === 'function' ? self.claude.use('db') : Promise.resolve(null);
+  // El plazo de 10 segundos del aviso de espera empieza al solicitar el acceso al almacén, porque la plataforma puede tardar más de un minuto en conceder o negar ese acceso.
+  const plazo = setTimeout(() => { if (estado.modo === 'cargando') avisar(TEXTOS.espera, true); }, 10000);
+  uso.then(db => {
+    if (!db) { clearTimeout(plazo); sinPagina(); return; }
+    estado.db = db;
+    db.collection('respuestas').onSnapshot(instantanea => {
+      if (!instantanea.metadata.fromCache) clearTimeout(plazo);
+      recibir(instantanea);
+    }, () => {
+      clearTimeout(plazo);
+      pasarALectura(TEXTOS.sinLectura);
+    });
+  }, () => { clearTimeout(plazo); sinPagina(); });
+}
+
+function sinPagina() {
+  estado.modo = 'navegador';
+  leerDelNavegador();
+  for (const decision of estado.decisiones) aplicar(decision.n);
+  resumir();
+  activar(true);
+  avisar(TEXTOS.navegador, true);
+}
+
+for (const boton of document.querySelectorAll('.filtro')) boton.addEventListener('click', () => elegirFiltro(boton.dataset.filtro));
+porId('grupo').addEventListener('change', evento => {
+  const seccion = evento.target.value && porId(evento.target.value);
+  if (seccion && seccion.hidden) elegirFiltro('todas');
+  if (seccion) seccion.scrollIntoView({ block: 'start' });
+  evento.target.value = '';
+});
+// El comentario en espera se guarda cuando la página deja de estar visible.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') return;
+  for (const n of [...estado.esperas.keys()]) guardarNota(n);
+});
+porId('resumen-texto').addEventListener('blur', () => setTimeout(resumir, 0));
+porId('copiar').addEventListener('click', () => {
+  resumir();
+  const texto = porId('resumen-texto').value;
+  const aviso = porId('copiado');
+  const fallo = () => { aviso.textContent = 'No se pudo copiar. Selecciona el texto del cuadro y cópialo.'; };
+  if (!texto) { aviso.textContent = 'El cuadro está vacío y no hay texto para copiar.'; return; }
+  try { navigator.clipboard.writeText(texto).then(() => { aviso.textContent = 'Resumen copiado.'; }, fallo); } catch (error) { fallo(); }
+});
+
+fetch('decisiones.json').then(respuesta => respuesta.ok ? respuesta.json() : Promise.reject(new Error(String(respuesta.status)))).then(registros => {
+  dibujar(registros);
+  resumir();
+  conectar();
+}, () => avisar(TEXTOS.sinDatos, true));
+</script>
+</body>
+</html>
